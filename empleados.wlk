@@ -9,11 +9,15 @@ object galvan {
     method sueldo () {
         return sueldo
     }
+
+    method cobrar () {
+    } 
 }
 
 
 object baigorria {
     var cantidadDeEmpanadas = 0
+    var cobrado = 0
     const jefe = gimenez
     
 
@@ -23,6 +27,13 @@ object baigorria {
     method sueldo () {
         return cantidadDeEmpanadas * 15
     }
+    method totalCobrado () {
+        return cobrado
+    }
+    method cobrar () {
+        cobrado = cobrado + cantidadDeEmpanadas * 15
+        cantidadDeEmpanadas = 0
+    }
 }
 
 object gimenez {
@@ -30,5 +41,6 @@ object gimenez {
 
     method pagarSueldo (empleado) {
         fondo = fondo - empleado.sueldo() 
+        empleado.cobrar()
     }
 }
