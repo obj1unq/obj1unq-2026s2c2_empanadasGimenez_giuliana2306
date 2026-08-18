@@ -1,6 +1,8 @@
 object galvan {
     var sueldo = 15000
     const jefe = gimenez
+    var debo = 0
+    var dinero = 0
 
     method incrementarSueldo (cantidad) {
         sueldo = cantidad
@@ -11,9 +13,34 @@ object galvan {
     }
 
     method cobrar () {
-    } 
-}
+        dinero = dinero + sueldo
 
+        if (dinero >= debo) {
+            dinero = dinero - debo
+            debo = 0
+        } else {
+            debo = debo - dinero
+            dinero = 0
+        }
+    }
+
+    method deuda() {
+        return debo
+    }
+
+    method dinero() {
+        return dinero
+    }
+
+    method gastar(cuanto) {
+        if (dinero >= cuanto) {
+            dinero = dinero - cuanto
+        } else {
+            debo = debo + cuanto - dinero
+            dinero = 0
+        }
+    }
+}
 
 object baigorria {
     var cantidadDeEmpanadas = 0
