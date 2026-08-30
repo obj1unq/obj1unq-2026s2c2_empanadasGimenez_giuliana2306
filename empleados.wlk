@@ -1,5 +1,5 @@
 object galvan {
-    var salario = 15000
+    var sueldo = 15000
     const jefe = gimenez
     var debo = 0
     var dinero = 0
@@ -13,7 +13,7 @@ object galvan {
     }
 
     method cobrar () {
-        dinero = dinero + salario
+        dinero = dinero + sueldo
 
         if (dinero >= debo) {
             dinero = dinero - debo
@@ -69,5 +69,8 @@ object gimenez {
     method pagarSueldo (empleado) {
         fondo = fondo - empleado.sueldo() 
         empleado.cobrar()
+    }
+    method fondo() {
+        return fondo
     }
 }
